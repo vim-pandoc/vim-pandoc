@@ -801,6 +801,10 @@ A description of the available configuration variables follows:
   regular markdown. In that case, we use vim's default syntax highlighting for
   markdown. See |g:pandoc#filetypes#handled| above.
 
+  This variable can be set anywhere in your vimrc. In Vim 9.1.0276 or later,
+  vim-pandoc sets `g:filetype_md` to "pandoc" for these files, unless you
+  have set `g:filetype_md` yourself.
+
 - *g:pandoc#modules#enabled*
 
   default = ["formatting", "folding", "bibliographies", "completion",

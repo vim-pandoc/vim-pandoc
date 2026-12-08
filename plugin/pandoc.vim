@@ -82,6 +82,13 @@ if !exists('g:pandoc#filetypes#handled')
         endif
 endif
 "}}}
+" Filetype for markdown files {{{3
+" Vim's filetype detection uses g:filetype_md, so the option can be set
+" anywhere in the vimrc.
+if get(g:, 'pandoc#filetypes#pandoc_markdown', 1) == 1 && !exists('g:filetype_md')
+    let g:filetype_md = 'pandoc'
+endif
+"}}}
 "}}}1
 
 " Autocommands: {{{1
