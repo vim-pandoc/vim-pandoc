@@ -143,9 +143,9 @@ class FallbackCollator(SourceCollator):
         for bib in self.find_bibfiles():
             bib_type = os.path.basename(bib).split(".")[-1].lower()
             if bib_type not in ("ris", "json", "bib", "bibtex"):
-                break
+                continue
 
-            with open(bib) as f:
+            with open(bib, encoding="utf-8", errors="replace") as f:
                 text = f.read()
 
             ids = []

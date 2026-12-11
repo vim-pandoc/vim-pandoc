@@ -24,7 +24,7 @@ class VimCompleter(object):
         """
         vim_suggestions = []
         for item in data:
-            item_base = {"word": item['id'], "menu": make_title_ascii(item['title'])}
+            item_base = {"word": item['id'], "menu": make_title_ascii(item.get('title', '...'))}
             if bool(int(vim.eval('g:pandoc#completion#bib#use_preview'))):
                 item_base['info'] = dict_to_info(item)
             vim_suggestions.append(item_base)

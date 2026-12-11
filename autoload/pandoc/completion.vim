@@ -5,7 +5,7 @@ function! pandoc#completion#Init() abort "{{{1
     if !exists('g:pandoc#completion#bib#mode')
         let g:pandoc#completion#bib#mode = 'fallback'
         " Note: in the future citeproc will be the default.
-        "if executable('pandoc-citeproc')
+        "if executable('pandoc')
         "    let g:pandoc#completion#bib#mode = 'citeproc'
         "else
         "    let g:pandoc#completion#bib#mode = 'fallback'
