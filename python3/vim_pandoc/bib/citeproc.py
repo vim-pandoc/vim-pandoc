@@ -3,8 +3,9 @@
 
 # imports {{{1
 from sys import version_info
-from subprocess import check_output
+from subprocess import check_output, CalledProcessError
 import json
+import os
 import re
 try:
     from vim_pandoc.bib.collator import SourceCollator
@@ -15,16 +16,12 @@ except:
 
 # _bib_extensions {{{1
 # Filetypes that citeproc.py will attempt to parse.
-_bib_extensions = ["bib",\
-                   "bibtex",\
-                   "ris",\
-                   "mods",\
-                   "json",\
-                   "enl",\
-                   "wos",\
-                   "medline",\
-                   "copac",\
-                   "xml"]
+# Maps each extension to the pandoc (>= 2.11) input format used to read it.
+_bib_formats = {"bib": "biblatex",
+                "bibtex": "bibtex",
+                "ris": "ris",
+                "json": "csljson"}
+_bib_extensions = list(_bib_formats)
 
 # _significant_tags {{{1
 # Tags that citeproc.py will search in, together with scaling
@@ -261,10 +258,21 @@ class CSLItem: #{{{1
 
 class CiteprocSource: #{{{1
     def __init__(self, bib): #{{{2
+        fmt = _bib_formats.get(os.path.splitext(bib)[1][1:].lower())
+        if fmt is None:
+            # pandoc has no reader for this bibliography format
+            self.data = []
+            return
         try:
-            citeproc_output = check_output(["pandoc-citeproc", "-j", bib])
-        except:
-            print('pandoc: pandoc-citeproc had an error. maybe the bibliography file is corrupted?')
+            with open(os.devnull, "w") as devnull:
+                citeproc_output = check_output(
+                    ["pandoc", "-f", fmt, "-t", "csljson", bib], stderr=devnull)
+        except CalledProcessError:
+            print('pandoc: pandoc could not read %s. maybe the file is corrupted?' % bib)
+            self.data = []
+            return
+        except OSError:
+            print('pandoc: could not run pandoc (>= 2.11 is required for citeproc completion)')
             self.data = []
             return
         if version_info.major == 2:

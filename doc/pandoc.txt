@@ -535,8 +535,8 @@ complete bibliographic references from the bibliography sources defined in
 The bibliographic completion has two backends, selected with the
 |g:pandoc#completion#bib#mode| variable, 'fallback' and 'citeproc'. 'fallback'
 uses internal information extractors for bibtex, ris and json bibliographies,
-and 'citeproc' uses pandoc-citeproc for additional bibliography database types
-and extra features. The 'citeproc' backend is experimental for now, but it is
+and 'citeproc' uses pandoc (>= 2.11) to read bibtex, biblatex, ris and CSL
+json bibliographies and provides extra features. The 'citeproc' backend is experimental for now, but it is
 planned to become the default in the future.
 
 To use completion, start typing a citekey, e.g.,
@@ -992,8 +992,8 @@ A description of the available configuration variables follows:
 
   Which backend to use for retrieving bibliographic information. 'fallback'
   uses internal implementations for bibtex, ris, mods and json files.
-  'citeproc' uses pandoc-citeproc for support of additional bibliography types
-  and extra features. Note: The 'citeproc' backend is experimental for now,
+  'citeproc' uses pandoc (>= 2.11) to read bib, bibtex, ris and json files
+  and provides extra features. Note: The 'citeproc' backend is experimental for now,
   but will become the default in the future.
 
 - *g:pandoc#completion#bib#use_preview*
